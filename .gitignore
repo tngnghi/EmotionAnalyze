@@ -1,0 +1,10 @@
+outputs/
+artifacts/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.joblib
+*.pt
+*.npz
+*.zip
+.env

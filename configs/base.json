@@ -1,0 +1,13 @@
+{
+  "mode": "DEMO",
+  "seed": 450,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "max_features": 20000,
+  "C": 1.0,
+  "svd_components": 100,
+  "epochs": 20,
+  "dataset_revision": "main"
+}
