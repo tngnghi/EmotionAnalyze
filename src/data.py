@@ -30,13 +30,20 @@ def encode_labels(frame):
 
 # Edit clean_frame below, not rows after encoding or fingerprint generation.
 def clean_frame(frame):
-    """Team-owned cleaning hook. Preserve IDs/labels; document any exclusions."""
-    frame=frame.copy()
-    frame["text"]=frame["text"].map(lambda x:" ".join(x.split()) if isinstance(x,str) else x)
+    """Normalize text while preserving IDs and multilabel annotations."""
+    frame = frame.copy()
+
+    frame["text"] = frame["text"].map(
+        lambda x: " ".join(x.split()).lower()
+        if isinstance(x, str)
+        else x
+    )
+
     return frame
 frames={s:clean_frame(f) for s,f in frames.items()}
 
 for s,f in frames.items():
+    print(f"Duplicate normalized texts in {s}: {f.text.duplicated().sum()}")
     assert f.id.is_unique and f.id.notna().all()
     assert f.text.map(lambda x:isinstance(x,str) and bool(x.strip())).all(), f"Empty text in {s}"
     f.reset_index(drop=True,inplace=True)
