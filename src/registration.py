@@ -1,7 +1,19 @@
+from sklearn.metrics import f1_score, precision_score, recall_score, hamming_loss
+import numpy as np
+from data import LABEL_NAMES, frames, Y, DATA_SIGNATURE
+from shared_setup import RUNS, RUN_ID, MODE, LIVE, HISTORIES
+from features import FEATURE_CONFIG
+FINAL_TEST = False
+AUTHOR = "your_name"
+
 def metric_row(y,p):
     return {"macro_f1":float(f1_score(y,p,average="macro",zero_division=0)),
             "micro_f1":float(f1_score(y,p,average="micro",zero_division=0)),
-            "exact_match":float(np.mean(np.all(y==p,axis=1)))}
+            "weighted_f1": float(f1_score(y, p, average="weighted", zero_division=0)),
+            "micro_precision": float(precision_score(y, p, average="micro", zero_division=0)),
+            "micro_recall": float(recall_score(y, p, average="micro", zero_division=0)),
+            "exact_match":float(np.mean(np.all(y==p,axis=1))),
+            "hamming_loss": float(hamming_loss(y, p))}
 
 def check_scores(scores, row_ids, split, label_names, kind):
     a=np.asarray(scores,dtype=np.float64)
