@@ -1,0 +1,5 @@
+-r requirements.txt
+# Match the scikit-learn version that saved Shawyan's fitted preprocessing.
+scikit-learn==1.6.1
+matplotlib
+socksio

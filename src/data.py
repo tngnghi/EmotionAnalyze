@@ -2,7 +2,14 @@ LABEL_NAMES = ["admiration","amusement","anger","annoyance","approval","caring",
  "curiosity","desire","disappointment","disapproval","disgust","embarrassment","excitement",
  "fear","gratitude","grief","joy","love","nervousness","optimism","pride","realization",
  "relief","remorse","sadness","surprise","neutral"]
-if MODE == "GOEMOTIONS":
+team_data_directory = globals().get("TEAM_DATA_DIR")
+if team_data_directory is not None:
+    # An optional shared JSONL export replaces downloading data, before cleaning/hashing.
+    if MODE != "GOEMOTIONS":
+        raise ValueError("Use GOEMOTIONS mode for cleaned local GoEmotions files.")
+    from src.neural_inputs import load_team_frames
+    frames = load_team_frames(team_data_directory, LABEL_NAMES)
+elif MODE == "GOEMOTIONS":
     from datasets import load_dataset
     ds = load_dataset("google-research-datasets/go_emotions", "simplified", revision=DATASET_REVISION)
     actual_names = ds["train"].features["labels"].feature.names
@@ -18,6 +25,9 @@ else:
                 labels=[j]
                 if k % 4 == 0 and j < 27: labels.append((j+1)%27)
                 text="I express " + " and ".join(LABEL_NAMES[t] for t in labels) + f" about situation {k} in {s}"
+                # Give synthetic rows independent context so SVD100 is not rank-deficient.
+                # This changes DEMO fixtures only; real GoEmotions text is untouched.
+                text += f" example_{s}_{k}_{j}"
                 rows.append({"id":f"{s}_{k}_{j}","text":text,"labels":labels})
         frames[s]=pd.DataFrame(rows)
 
@@ -30,13 +40,20 @@ def encode_labels(frame):
 
 # Edit clean_frame below, not rows after encoding or fingerprint generation.
 def clean_frame(frame):
-    """Team-owned cleaning hook. Preserve IDs/labels; document any exclusions."""
-    frame=frame.copy()
-    frame["text"]=frame["text"].map(lambda x:" ".join(x.split()) if isinstance(x,str) else x)
+    """Normalize text while preserving IDs and multilabel annotations."""
+    frame = frame.copy()
+
+    frame["text"] = frame["text"].map(
+        lambda x: " ".join(x.split()).lower()
+        if isinstance(x, str)
+        else x
+    )
+
     return frame
 frames={s:clean_frame(f) for s,f in frames.items()}
 
 for s,f in frames.items():
+    print(f"Duplicate normalized texts in {s}: {f.text.duplicated().sum()}")
     assert f.id.is_unique and f.id.notna().all()
     assert f.text.map(lambda x:isinstance(x,str) and bool(x.strip())).all(), f"Empty text in {s}"
     f.reset_index(drop=True,inplace=True)

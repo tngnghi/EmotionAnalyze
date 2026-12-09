@@ -1,0 +1,47 @@
+{
+  "mode": "GOEMOTIONS",
+  "data_signature": "0a5147358d527608aac6f2ac3608570cb37126afdff53119d29deb6dba9b4050",
+  "label_names": [
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "grief",
+    "joy",
+    "love",
+    "nervousness",
+    "optimism",
+    "pride",
+    "realization",
+    "relief",
+    "remorse",
+    "sadness",
+    "surprise",
+    "neutral"
+  ],
+  "dataset_revision": "main",
+  "features": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 20000,
+    "sublinear_tf": true,
+    "seed": 450,
+    "svd_components_requested": 100
+  },
+  "final_test": false,
+  "author": "Jaxon_Hill"
+}
