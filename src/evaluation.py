@@ -2,13 +2,9 @@ import numpy as np
 import pandas as pd 
 import plotly.express as px
 import plotly.graph_objects as go
-import IPython.display as display
+from IPython.display import display
 from sklearn.metrics import (precision_recall_fscore_support, multilabel_confusion_matrix)
-from data import LABEL_NAMES, frames, Y
-from plotting import show_plot
-from shared_setup import MODE, RUNS, OUT
-from registration import metric_row
-FINAL_TEST = False
+
 
 def comparison_table():
     return pd.DataFrame([{"model":name,"split":s,"threshold":r["meta"]["threshold"],

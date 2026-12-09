@@ -1,10 +1,5 @@
 from sklearn.metrics import f1_score, precision_score, recall_score, hamming_loss
 import numpy as np
-from data import LABEL_NAMES, frames, Y, DATA_SIGNATURE
-from shared_setup import RUNS, RUN_ID, MODE, LIVE, HISTORIES
-from features import FEATURE_CONFIG
-FINAL_TEST = False
-AUTHOR = "your_name"
 
 def metric_row(y,p):
     return {"macro_f1":float(f1_score(y,p,average="macro",zero_division=0)),

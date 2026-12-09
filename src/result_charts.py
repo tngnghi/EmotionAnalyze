@@ -1,9 +1,5 @@
-from evaluation import run_full_evaluation
 import pandas as pd
 import plotly.express as px
-from plotting import show_plot
-from shared_setup import HISTORIES
-
 
 run_full_evaluation("validation")
 for name,hist in HISTORIES.items():
