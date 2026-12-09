@@ -32,7 +32,9 @@ def encode_labels(frame):
 def clean_frame(frame):
     """Team-owned cleaning hook. Preserve IDs/labels; document any exclusions."""
     frame=frame.copy()
-    frame["text"]=frame["text"].map(lambda x:" ".join(x.split()) if isinstance(x,str) else x)
+    frame["text"]=frame["text"].map(
+        lambda x:" ".join(x.split()) if isinstance(x,str) else x
+    )
     return frame
 frames={s:clean_frame(f) for s,f in frames.items()}
 
