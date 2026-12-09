@@ -1,4 +1,8 @@
-save_live_packages()
+if not globals().get("EVALUATION_ONLY", False):
+    save_live_packages()
+else:
+    print("Evaluation-only run: skipping live model export.")
+
 import importlib.metadata as im, shutil
 versions={p:im.version(p) for p in ["numpy","pandas","scikit-learn","scipy","plotly","ipywidgets"]}
 for optional in ["torch","datasets"]:
