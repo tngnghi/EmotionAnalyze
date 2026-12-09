@@ -1,0 +1,11 @@
+{
+  "result_zip_import": true,
+  "live_package_reload": true,
+  "raw_text_probability_match": true,
+  "verified_examples": 8,
+  "maximum_absolute_error": 0.0,
+  "mode": "GOEMOTIONS",
+  "data_signature": "0a5147358d527608aac6f2ac3608570cb37126afdff53119d29deb6dba9b4050",
+  "run_id": "20261209T023725758818_Jaxon_Hill",
+  "final_test_evaluated": false
+}

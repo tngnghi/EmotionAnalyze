@@ -8,3 +8,5 @@ __pycache__/
 *.npz
 *.zip
 .env
+.venv/
+shawyan_preprocessing_handoff/
