@@ -1,5 +1,6 @@
 #AI was used to help me draft plan and also helped me with organization. I also used it to help troubleshoot errors and explain implementation choices.
 #It also helped me heavily with navagating google collab since im still a little unfamiliar with it.
+#it also Helped me understand and implement the reduced feature pipeline. specifically helping me understand tf-idf to truncated svd to StandardScaler to logistic regression.
 
 
 import argparse
